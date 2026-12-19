@@ -76,7 +76,7 @@ test("application downloads use the official direct Windows installer URLs", () 
   expect(APPLICATIONS).toHaveLength(5);
   for (const app of APPLICATIONS) {
     expect(app.downloadUrl).toBe(
-      `https://github.com/kelviontech-solution/jamanvaar-ci/releases/download/v1.0.8-unsigned-local/${expected[app.id]}`
+      `https://system.kelviontech.in/downloads/1.0.8/${expected[app.id]}`
     );
     expect(app.installer).toBe(expected[app.id]);
     expect(app.platform).toBe("Windows");

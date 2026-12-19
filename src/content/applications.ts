@@ -10,7 +10,7 @@ export const APPLICATIONS = [
     installer: "JAMANVAAR-Kiosk-Setup.exe",
     downloadLabel: "Download Kiosk",
     downloadUrl:
-      "https://github.com/kelviontech-solution/jamanvaar-ci/releases/download/v1.0.8-unsigned-local/JAMANVAAR-Kiosk-Setup.exe",
+      "https://system.kelviontech.in/downloads/1.0.8/JAMANVAAR-Kiosk-Setup.exe",
   },
   {
     id: "pos",
@@ -23,7 +23,7 @@ export const APPLICATIONS = [
     installer: "JAMANVAAR-POS-Setup.exe",
     downloadLabel: "Download POS",
     downloadUrl:
-      "https://github.com/kelviontech-solution/jamanvaar-ci/releases/download/v1.0.8-unsigned-local/JAMANVAAR-POS-Setup.exe",
+      "https://system.kelviontech.in/downloads/1.0.8/JAMANVAAR-POS-Setup.exe",
   },
   {
     id: "restaurant-admin",
@@ -36,7 +36,7 @@ export const APPLICATIONS = [
     installer: "JAMANVAAR-POS-Admin-Setup.exe",
     downloadLabel: "Download Restaurant Admin",
     downloadUrl:
-      "https://github.com/kelviontech-solution/jamanvaar-ci/releases/download/v1.0.8-unsigned-local/JAMANVAAR-POS-Admin-Setup.exe",
+      "https://system.kelviontech.in/downloads/1.0.8/JAMANVAAR-POS-Admin-Setup.exe",
   },
   {
     id: "captain",
@@ -49,7 +49,7 @@ export const APPLICATIONS = [
     installer: "JAMANVAAR-Captain-Setup.exe",
     downloadLabel: "Download Captain",
     downloadUrl:
-      "https://github.com/kelviontech-solution/jamanvaar-ci/releases/download/v1.0.8-unsigned-local/JAMANVAAR-Captain-Setup.exe",
+      "https://system.kelviontech.in/downloads/1.0.8/JAMANVAAR-Captain-Setup.exe",
   },
   {
     id: "kds",
@@ -62,7 +62,7 @@ export const APPLICATIONS = [
     installer: "JAMANVAAR-KDS-Setup.exe",
     downloadLabel: "Download KDS",
     downloadUrl:
-      "https://github.com/kelviontech-solution/jamanvaar-ci/releases/download/v1.0.8-unsigned-local/JAMANVAAR-KDS-Setup.exe",
+      "https://system.kelviontech.in/downloads/1.0.8/JAMANVAAR-KDS-Setup.exe",
   },
 ] as const;
 
