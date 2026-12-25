@@ -11,7 +11,7 @@
 SHELL           := /bin/bash
 DOMAIN          ?= jamanvaar.kelviontech.in
 HOST_PORT       ?= 3002
-KELVIONTECH_DIR ?= /home/ubuntu/KelvionTech
+KELVIONTECH_DIR ?= /home/ubuntu/kelviontech
 NGINX_CONTAINER := kelviontech-nginx-1
 COMPOSE         := docker compose
 VHOST_FILE      := nginx/$(DOMAIN).conf
