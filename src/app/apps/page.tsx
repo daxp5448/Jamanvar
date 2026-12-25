@@ -38,7 +38,7 @@ const INSTALLATION_POINTS = [
   {
     icon: Laptop,
     title: "Easy installation",
-    body: "Download and install the application on your Windows device.",
+    body: "Download and install the application on your Windows PC or Android device.",
   },
   {
     icon: Network,
@@ -55,11 +55,11 @@ const INSTALLATION_POINTS = [
 const FAQS = [
   {
     question: "Which operating system is supported?",
-    answer: "All listed installers are Windows .exe applications.",
+    answer: "Every application is available as a Windows .exe installer and as an Android .apk. Android installs need \"Install unknown apps\" allowed for your browser or file manager.",
   },
   {
     question: "Are these official JAMANVAAR applications?",
-    answer: "Yes, these are the official installers distributed through the JAMANVAAR GitHub release.",
+    answer: "Yes, these are the official JAMANVAAR builds, hosted on JAMANVAAR's own servers.",
   },
   {
     question: "Which application should I install?",
@@ -128,7 +128,7 @@ export default function AppsPage() {
           <SectionHeading
             id="applications-heading"
             title="Download our applications"
-            description="Choose the application you need and install it on your Windows device."
+            description="Choose the application you need and install it on your Windows PC or Android device."
             className="max-w-2xl"
           />
 
@@ -159,19 +159,28 @@ export default function AppsPage() {
                     <Laptop className="h-4 w-4 text-brand-deep" aria-hidden="true" />
                     <span className="font-semibold">{app.platform}</span>
                     <span className="text-line-strong" aria-hidden="true">/</span>
-                    <span className="truncate text-xs text-ink-muted">.exe installer</span>
+                    <span className="truncate text-xs text-ink-muted">.exe installer · .apk</span>
                   </div>
 
                   <a
                     href={app.downloadUrl}
                     download={app.installer}
                     className="btn btn-primary btn-block mt-5"
-                    aria-label={`${app.downloadLabel} for Windows, version ${app.version}`}
+                    aria-label={`${app.downloadLabel} for Windows, ${app.version} build`}
                   >
-                    {app.downloadLabel}
+                    {app.downloadLabel} for Windows
                     <Download className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
                   </a>
-                  <p className="mt-3 text-center text-xs text-ink-muted">Windows installer · Direct download</p>
+                  <a
+                    href={app.apkUrl}
+                    download={app.apk}
+                    className="btn btn-secondary btn-block mt-3"
+                    aria-label={`${app.downloadLabel} for Android, ${app.version} build`}
+                  >
+                    Download for Android
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <p className="mt-3 text-center text-xs text-ink-muted">Windows installer or Android APK · Direct download</p>
                 </article>
               );
             })}

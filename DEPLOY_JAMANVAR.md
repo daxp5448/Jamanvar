@@ -1,4 +1,4 @@
-# Deploying Jamanvar to `jamanvar.kelviontech.in`
+# Deploying Jamanvar to `jamanvaar.kelviontech.in`
 
 Runbook for putting this site live behind the shared KelvionTech nginx
 container, the same pattern used for `kelviontech.in` and
@@ -54,7 +54,7 @@ describe the setup inconsistently — see "What we found" below).
 |---|---|---|
 | — (internal only) | `kelviontech.in` | reached by nginx via container DNS (`frontend:3000`), same Docker network |
 | `3001` | `restaurant.kelviontech.in` / `restaurent.kelviontech.in` | published `0.0.0.0:3001`, nginx reaches it via `172.17.0.1:3001` |
-| **`3002`** | **`jamanvar.kelviontech.in`** | **this repo** — published `0.0.0.0:3002`, reached via `172.17.0.1:3002` |
+| **`3002`** | **`jamanvaar.kelviontech.in`** | **this repo** — published `0.0.0.0:3002`, reached via `172.17.0.1:3002` |
 
 ---
 
@@ -65,13 +65,13 @@ describe the setup inconsistently — see "What we found" below).
 | `Dockerfile` | 3-stage build → Next.js **standalone** bundle, non-root, port 3000 in-container |
 | `.dockerignore` | Keeps `node_modules`, `.next`, `.git` out of the build context |
 | `docker-compose.yml` | Single `web` service, published on `0.0.0.0:${HOST_PORT:-3002}` |
-| `nginx/jamanvar.kelviontech.in.conf` | **Final** vhost (HTTP redirect + HTTPS block) — install only *after* the certificate exists |
+| `nginx/jamanvaar.kelviontech.in.conf` | **Final** vhost (HTTP redirect + HTTPS block) — install only *after* the certificate exists |
 | `Makefile` | `make deploy` / `check` / `nginx-bootstrap` / `ssl` / `nginx-install` |
 | `scripts/healthcheck.sh` | Container health, HTTP checks, bridge-gateway reachability from `kelviontech-nginx-1`, DNS, TLS expiry |
 | `.env.example` | `SITE_URL`, `HOST_PORT`, `KELVIONTECH_DIR` |
 
 Code-side: `output: "standalone"` in `next.config.mjs`; `metadataBase` →
-`https://jamanvar.kelviontech.in`; `robots.txt` and `sitemap.xml` routes.
+`https://jamanvaar.kelviontech.in`; `robots.txt` and `sitemap.xml` routes.
 
 ---
 
@@ -113,7 +113,7 @@ nano .env
 ```
 
 ```env
-SITE_URL=https://jamanvar.kelviontech.in
+SITE_URL=https://jamanvaar.kelviontech.in
 HOST_PORT=3002
 KELVIONTECH_DIR=/home/ubuntu/KelvionTech
 ```
@@ -160,11 +160,11 @@ make nginx-bootstrap
 ```
 
 This writes a minimal vhost straight into
-`/home/ubuntu/KelvionTech/nginx/conf.d/jamanvar.kelviontech.in.conf`, tests
+`/home/ubuntu/KelvionTech/nginx/conf.d/jamanvaar.kelviontech.in.conf`, tests
 and reloads `kelviontech-nginx-1`. Verify:
 
 ```bash
-curl -I http://jamanvar.kelviontech.in/     # HTTP/1.1 200 OK
+curl -I http://jamanvaar.kelviontech.in/     # HTTP/1.1 200 OK
 ```
 
 If this 200s, the site is already publicly reachable over plain HTTP — good
@@ -182,11 +182,11 @@ Runs, inside the KelvionTech compose project:
 
 ```bash
 docker compose run --rm certbot certonly --webroot -w /var/www/certbot \
-    -d jamanvar.kelviontech.in --email kelviontech@gmail.com --agree-tos --no-eff-email
+    -d jamanvaar.kelviontech.in --email kelviontech@gmail.com --agree-tos --no-eff-email
 ```
 
 Watch for `Successfully received certificate` and the path
-`/etc/letsencrypt/live/jamanvar.kelviontech.in/fullchain.pem`. This does not
+`/etc/letsencrypt/live/jamanvaar.kelviontech.in/fullchain.pem`. This does not
 touch the certificates for `kelviontech.in` or `restaurant.kelviontech.in` —
 each domain is its own Let's Encrypt lineage.
 
@@ -198,7 +198,7 @@ each domain is its own Let's Encrypt lineage.
 make nginx-install
 ```
 
-Copies this repo's `nginx/jamanvar.kelviontech.in.conf` (HTTP→HTTPS redirect +
+Copies this repo's `nginx/jamanvaar.kelviontech.in.conf` (HTTP→HTTPS redirect +
 the real HTTPS server block) over the bootstrap version, tests, and reloads.
 
 ---
@@ -211,11 +211,11 @@ make check
 
 And from your own machine:
 
-- `https://jamanvar.kelviontech.in` — homepage, intro video, navbar (Product /
+- `https://jamanvaar.kelviontech.in` — homepage, intro video, navbar (Product /
   Features / How It Works / Analytics / Hardware), demo modal opens.
-- `https://jamanvar.kelviontech.in/robots.txt`
-- `https://jamanvar.kelviontech.in/sitemap.xml`
-- `http://jamanvar.kelviontech.in` → redirects to HTTPS.
+- `https://jamanvaar.kelviontech.in/robots.txt`
+- `https://jamanvaar.kelviontech.in/sitemap.xml`
+- `http://jamanvaar.kelviontech.in` → redirects to HTTPS.
 
 Confirm the other two sites are still healthy — a bad `nginx -t`/reload is the
 only way this deployment could touch them, since they share one nginx
@@ -228,7 +228,7 @@ curl -I https://restaurant.kelviontech.in
 
 Renewal is automatic — the existing `certbot` container in the KelvionTech
 stack renews any certificate under `/etc/letsencrypt` on its 12-hour loop,
-`jamanvar.kelviontech.in` included. Rehearse it:
+`jamanvaar.kelviontech.in` included. Rehearse it:
 
 ```bash
 make ssl-renew-dry
@@ -275,7 +275,7 @@ fails, the app container isn't reachable across the bridge. Check
 **`nginx -t` fails after `make nginx-bootstrap` or `make nginx-install`**
 It validates *every* file in `conf.d/`, so a failure can point at a
 pre-existing vhost, not this one — read the filename in the error. If it does
-point at `jamanvar.kelviontech.in.conf`, the likely cause is running
+point at `jamanvaar.kelviontech.in.conf`, the likely cause is running
 `nginx-install` before `make ssl` succeeded (the cert files don't exist yet).
 
 **Certbot: "Timeout during connect" / challenge fails**
@@ -286,7 +286,7 @@ proxied.
 
 **Port 3002 already taken**
 `sudo ss -ltnp | grep 3002`. Pick a free port, set `HOST_PORT` in `.env`,
-update the two `172.17.0.1:PORT` lines in `nginx/jamanvar.kelviontech.in.conf`
+update the two `172.17.0.1:PORT` lines in `nginx/jamanvaar.kelviontech.in.conf`
 to match, then `make restart` and `make nginx-install` again.
 
 **Images or fonts 404 but the page renders**

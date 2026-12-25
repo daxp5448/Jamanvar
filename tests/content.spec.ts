@@ -64,22 +64,21 @@ test("brand logo and share image files exist", () => {
   }
 });
 
-test("application downloads use the official direct Windows installer URLs", () => {
+test("application downloads use the official direct Windows and Android URLs", () => {
   const expected = {
-    kiosk: "JAMANVAAR-Kiosk-Setup.exe",
-    pos: "JAMANVAAR-POS-Setup.exe",
-    "restaurant-admin": "JAMANVAAR-POS-Admin-Setup.exe",
-    captain: "JAMANVAAR-Captain-Setup.exe",
-    kds: "JAMANVAAR-KDS-Setup.exe",
+    kiosk: "jamanvaar-kiosk",
+    pos: "jamanvaar-pos",
+    "restaurant-admin": "jamanvaar-pos-admin",
+    captain: "jamanvaar-captain",
+    kds: "jamanvaar-kds",
   } as const;
 
   expect(APPLICATIONS).toHaveLength(5);
   for (const app of APPLICATIONS) {
-    expect(app.downloadUrl).toBe(
-      `https://system.kelviontech.in/downloads/1.0.8/${expected[app.id]}`
-    );
-    expect(app.installer).toBe(expected[app.id]);
-    expect(app.platform).toBe("Windows");
-    expect(app.version).toBe("v1.0.8");
+    const base = `https://system.kelviontech.in/downloads/2026-12-25/${expected[app.id]}`;
+    expect(app.downloadUrl).toBe(`${base}.exe`);
+    expect(app.apkUrl).toBe(`${base}.apk`);
+    expect(app.installer).toBe(`${expected[app.id]}.exe`);
+    expect(app.apk).toBe(`${expected[app.id]}.apk`);
   }
 });

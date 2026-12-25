@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
               <span>Entity Identification</span>
             </div>
             <p className="!mb-0 text-ink-soft">
-              This Privacy Policy applies to the <strong>Jamanvar</strong> software application, web platform (<a href="https://jamanvar.kelviontech.in">https://jamanvar.kelviontech.in</a>), and related restaurant management services owned and operated by <strong>KELVION TECH (Kelviontech)</strong>, a proprietorship firm represented by its proprietor <strong>Mihir Manishbhai Darji</strong>, located in Ahmedabad, Gujarat, India.
+              This Privacy Policy applies to the <strong>Jamanvar</strong> software application, web platform (<a href="https://jamanvaar.kelviontech.in">https://jamanvaar.kelviontech.in</a>), and related restaurant management services owned and operated by <strong>KELVION TECH (Kelviontech)</strong>, a proprietorship firm represented by its proprietor <strong>Mihir Manishbhai Darji</strong>, located in Ahmedabad, Gujarat, India.
             </p>
           </div>
 

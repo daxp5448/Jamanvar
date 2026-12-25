@@ -21,7 +21,7 @@ const gujarati = Noto_Sans_Gujarati({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jamanvar.kelviontech.in";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jamanvaar.kelviontech.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

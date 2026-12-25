@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# Jamanvar — operations runner for jamanvar.kelviontech.in
+# Jamanvar — operations runner for jamanvaar.kelviontech.in
 # Run these on the production VM, from this repo's root.
 #
 # Nginx here is NOT part of this repo — it's the shared kelviontech-nginx-1
@@ -9,7 +9,7 @@
 # ------------------------------------------------------------------------------
 
 SHELL           := /bin/bash
-DOMAIN          ?= jamanvar.kelviontech.in
+DOMAIN          ?= jamanvaar.kelviontech.in
 HOST_PORT       ?= 3002
 KELVIONTECH_DIR ?= /home/ubuntu/KelvionTech
 NGINX_CONTAINER := kelviontech-nginx-1

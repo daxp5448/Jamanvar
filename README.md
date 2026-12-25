@@ -2,7 +2,7 @@
 
 ![Next.js 14](https://img.shields.io/badge/Next.js%2014-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-**Live:** [jamanvar.kelviontech.in](https://jamanvar.kelviontech.in)
+**Live:** [jamanvaar.kelviontech.in](https://jamanvaar.kelviontech.in)
 
 Marketing site for **Jamanvar** — a modern restaurant management & billing platform crafted for Indian hospitality, by [Kelviontech](https://kelviontech.in). Built with Next.js, TypeScript, and Tailwind CSS.
 
@@ -66,7 +66,7 @@ npm run qa:visual      # full-page screenshots of every route at 7 widths, axe, 
 ## Deployment
 
 Production runs at
-[jamanvar.kelviontech.in](https://jamanvar.kelviontech.in), as one Docker
+[jamanvaar.kelviontech.in](https://jamanvaar.kelviontech.in), as one Docker
 container behind the shared KelvionTech nginx. Full runbook:
 [`DEPLOY_JAMANVAR.md`](DEPLOY_JAMANVAR.md).
 

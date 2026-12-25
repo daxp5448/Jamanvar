@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # ------------------------------------------------------------------------------
-# Post-deploy verification for jamanvar.kelviontech.in.
+# Post-deploy verification for jamanvaar.kelviontech.in.
 # Usage: bash scripts/healthcheck.sh   (or: make check)
 # ------------------------------------------------------------------------------
 set -uo pipefail
 
-DOMAIN="${DOMAIN:-jamanvar.kelviontech.in}"
+DOMAIN="${DOMAIN:-jamanvaar.kelviontech.in}"
 HOST_PORT="${HOST_PORT:-3002}"
 
 pass=0

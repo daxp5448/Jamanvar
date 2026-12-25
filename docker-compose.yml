@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# Jamanvar — jamanvar.kelviontech.in
+# Jamanvar — jamanvaar.kelviontech.in
 #
 # Single stateless container. Published on 0.0.0.0, matching the proven pattern
 # already in production for restaurant.kelviontech.in / restaurent.kelviontech.in:
@@ -18,7 +18,7 @@
 # Host port map on this server:
 #   3000 -> kelviontech.in (main site, internal-only, no host port)
 #   3001 -> restaurent.kelviontech.in / restaurant.kelviontech.in
-#   3002 -> jamanvar.kelviontech.in   <-- this stack
+#   3002 -> jamanvaar.kelviontech.in   <-- this stack
 # ------------------------------------------------------------------------------
 
 services:
@@ -27,7 +27,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_SITE_URL: ${SITE_URL:-https://jamanvar.kelviontech.in}
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:-https://jamanvaar.kelviontech.in}
     image: jamanvar-web:latest
     container_name: jamanvar-web
     restart: unless-stopped
@@ -35,7 +35,7 @@ services:
       - "${HOST_PORT:-3002}:3000"
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_SITE_URL: ${SITE_URL:-https://jamanvar.kelviontech.in}
+      NEXT_PUBLIC_SITE_URL: ${SITE_URL:-https://jamanvaar.kelviontech.in}
     healthcheck:
       test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/"]
       interval: 30s

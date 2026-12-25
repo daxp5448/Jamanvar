@@ -18,7 +18,7 @@ export default function TermsAndConditionsPage() {
               <span>Contractual Agreement</span>
             </div>
             <p className="!mb-0 text-ink-soft">
-              These Terms and Conditions constitute a legally binding agreement between you (whether personally or on behalf of your restaurant/business entity) and <strong>KELVION TECH (Kelviontech)</strong>, a proprietorship firm represented by its proprietor <strong>Mihir Manishbhai Darji</strong>, concerning your access to and use of the <strong>Jamanvar</strong> software application, websites (<a href="https://jamanvar.kelviontech.in">https://jamanvar.kelviontech.in</a>), and associated hospitality services in Ahmedabad, Gujarat, India.
+              These Terms and Conditions constitute a legally binding agreement between you (whether personally or on behalf of your restaurant/business entity) and <strong>KELVION TECH (Kelviontech)</strong>, a proprietorship firm represented by its proprietor <strong>Mihir Manishbhai Darji</strong>, concerning your access to and use of the <strong>Jamanvar</strong> software application, websites (<a href="https://jamanvaar.kelviontech.in">https://jamanvaar.kelviontech.in</a>), and associated hospitality services in Ahmedabad, Gujarat, India.
             </p>
           </div>
 

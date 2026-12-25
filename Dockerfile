@@ -20,7 +20,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Baked into the static HTML/metadata at build time.
-ARG NEXT_PUBLIC_SITE_URL=https://jamanvar.kelviontech.in
+ARG NEXT_PUBLIC_SITE_URL=https://jamanvaar.kelviontech.in
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NODE_ENV=production
 RUN npm run build

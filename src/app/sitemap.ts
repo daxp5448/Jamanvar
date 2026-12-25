@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/content/products";
 import { SOLUTIONS } from "@/content/solutions";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jamanvar.kelviontech.in";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jamanvaar.kelviontech.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
