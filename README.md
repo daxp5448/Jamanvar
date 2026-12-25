@@ -1,71 +1,32 @@
-# Jamanvar 
+# Jamanvar
+
+![Next.js 14](https://img.shields.io/badge/Next.js%2014-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+**Live:** [jamanvar.kelviontech.in](https://jamanvar.kelviontech.in)
 
 Marketing site for **Jamanvar** — a modern restaurant management & billing platform crafted for Indian hospitality, by [Kelviontech](https://kelviontech.in). Built with Next.js, TypeScript, and Tailwind CSS.
 
 > Run your restaurant without the chaos. Jamanvar brings billing, orders, tables, kitchen operations, inventory, and insights together in one simple, premium system.
 
+## Highlights
+
+- Interactive product demo covering billing, floor, kitchen, stock and reports
+- Product screens drawn in code and shown inside CSS device frames
+- Playwright content and end-to-end tests with axe accessibility checks
+- Dockerised Next.js build served behind Nginx
+
 ## Tech Stack
 
-- **Framework:** [Next.js 14](https://nextjs.org/) (App Router) + React 18 + TypeScript
-- **Styling:** Tailwind CSS with the Jamanvar Orange + Ivory design system (tokens in `tailwind.config.js` and `src/app/globals.css`)
-- **Motion:** CSS transitions and a small scroll-reveal observer (respects reduced motion)
-- **Tests:** Playwright end-to-end and content-integrity suites, with axe accessibility checks
-- **Fonts:** Manrope and Noto Sans Gujarati, self-hosted via `next/font`
-- **Other:** `canvas-confetti`, `qrcode`, `sharp`, `lucide-react`
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, lucide-react, sharp, Playwright.
 
 ## Getting Started
 
-Install dependencies and run the dev server:
-
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
-
-## Scripts
-
-| Command         | Description                          |
-| --------------- | ------------------------------------ |
-| `npm run dev`   | Start the local development server   |
-| `npm run build` | Build the production bundle          |
-| `npm run start` | Serve the production build           |
-| `npm run lint`  | Run Next.js/ESLint checks            |
-
-## Project Structure
-
-```
-src/
-  app/                # App Router entry (layout, global styles, page, robots, sitemap)
-  components/         # Page sections & UI components
-  lib/                 # Shared data and utilities
-public/
-  images/jamanvar/     # Brand imagery, logos, product shots
-  videos/              # Brand animation assets
-scripts/
-  brand_assets.mjs    # Brand asset generation/processing script
-  healthcheck.sh      # Post-deploy verification (make check)
-nginx/                # Production vhost configs for jamanvar.kelviontech.in
-Dockerfile            # Production image (Next.js standalone)
-docker-compose.yml    # Single-container production stack
-Makefile              # Deployment & operations tasks
-```
-
-## Deployment
-
-Production runs at
-[jamanvar.kelviontech.in](https://jamanvar.kelviontech.in), as one Docker
-container behind the shared KelvionTech nginx. Full runbook:
-[`DEPLOY_JAMANVAR.md`](DEPLOY_JAMANVAR.md).
-
-```bash
-make deploy   # pull, rebuild, restart, verify
-make check    # health, routing, assets, TLS
-make logs     # tail container logs
-```
-
-### Site structure
+## Site structure
 
 ```
 src/
@@ -90,7 +51,7 @@ tests/                    Playwright: content integrity + end-to-end (desktop an
 - `/whatsapp-ordering` and `/kiosk` redirect to their product pages.
 - The logo is the English wordmark (`public/english-logo.png`). `node scripts/prepare-logo.mjs` turns it into the transparent header/footer logo, the social share image and the favicon (`src/app/icon.png`); paths live in `src/content/brand.ts` and every placement uses `components/site/Logo.tsx`.
 
-### Checks
+## Checks
 
 ```bash
 npm run typecheck      # strict TypeScript, no unused code
@@ -102,7 +63,19 @@ npm run qa:visual      # full-page screenshots of every route at 7 widths, axe, 
 
 `npm run check` runs typecheck, lint, build and tests in order. Set `PLAYWRIGHT_CHROMIUM_PATH` to use an installed Chromium.
 
+## Deployment
+
+Production runs at
+[jamanvar.kelviontech.in](https://jamanvar.kelviontech.in), as one Docker
+container behind the shared KelvionTech nginx. Full runbook:
+[`DEPLOY_JAMANVAR.md`](DEPLOY_JAMANVAR.md).
+
+```bash
+make deploy   # pull, rebuild, restart, verify
+make check    # health, routing, assets, TLS
+make logs     # tail container logs
+```
+
 ## License
 
 Private & proprietary — © Kelviontech.
-# Jamanvar
