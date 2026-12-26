@@ -22,12 +22,12 @@ export const APPLICATIONS = [
     description:
       "Fast and reliable restaurant billing application for handling orders, payments and everyday counter operations.",
     platform: "Windows & Android",
-    version: "Dec 25, 2026",
+    version: "Dec 26, 2026",
     installer: "jamanvaar-pos.exe",
     apk: "jamanvaar-pos.apk",
     downloadLabel: "Download POS",
     downloadUrl:
-      "https://system.kelviontech.in/downloads/2026-12-25/jamanvaar-pos.exe",
+      "https://system.kelviontech.in/downloads/2026-12-26/jamanvaar-pos.exe",
     apkUrl:
       "https://system.kelviontech.in/downloads/2026-12-25/jamanvaar-pos.apk",
   },
@@ -38,12 +38,12 @@ export const APPLICATIONS = [
     description:
       "Manage your restaurant operations, menu, orders, staff and business settings through the dedicated administration application.",
     platform: "Windows & Android",
-    version: "Dec 25, 2026",
+    version: "Dec 26, 2026",
     installer: "jamanvaar-pos-admin.exe",
     apk: "jamanvaar-pos-admin.apk",
     downloadLabel: "Download Restaurant Admin",
     downloadUrl:
-      "https://system.kelviontech.in/downloads/2026-12-25/jamanvaar-pos-admin.exe",
+      "https://system.kelviontech.in/downloads/2026-12-26/jamanvaar-pos-admin.exe",
     apkUrl:
       "https://system.kelviontech.in/downloads/2026-12-25/jamanvaar-pos-admin.apk",
   },

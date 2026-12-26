@@ -75,9 +75,12 @@ test("application downloads use the official direct Windows and Android URLs", (
 
   expect(APPLICATIONS).toHaveLength(5);
   for (const app of APPLICATIONS) {
-    const base = `https://system.kelviontech.in/downloads/2026-12-25/${expected[app.id]}`;
-    expect(app.downloadUrl).toBe(`${base}.exe`);
-    expect(app.apkUrl).toBe(`${base}.apk`);
+    // POS and Restaurant Admin were rebuilt on 2026-12-26 (Windows only); everything else,
+    // including every Android APK, is still the 2026-12-25 build.
+    const exeBuild = app.id === "pos" || app.id === "restaurant-admin" ? "2026-12-26" : "2026-12-25";
+    const name = expected[app.id];
+    expect(app.downloadUrl).toBe(`https://system.kelviontech.in/downloads/${exeBuild}/${name}.exe`);
+    expect(app.apkUrl).toBe(`https://system.kelviontech.in/downloads/2026-12-25/${name}.apk`);
     expect(app.installer).toBe(`${expected[app.id]}.exe`);
     expect(app.apk).toBe(`${expected[app.id]}.apk`);
   }
